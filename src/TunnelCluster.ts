@@ -172,7 +172,6 @@ export class TunnelCluster extends EventEmitter {
     remote.once('connect', () => {
       // The timeout guards the connect only; an idle tunnel connection waits
       // for requests for as long as it is open.
-      remote.setTimeout(0);
       // Send client ID as the first message for shared tunnel server mode
       if (opt.sharedTunnel && opt.name) {
         log('sending client ID for shared tunnel: %s', opt.name);
