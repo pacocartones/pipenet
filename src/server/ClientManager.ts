@@ -61,7 +61,7 @@ export class ClientManager {
     const maxSockets = this.opt.maxTcpSockets;
     const agent = new TunnelAgent({
       clientId: id,
-      maxTcpSockets: maxSockets ?? 10,
+      maxTcpSockets: maxSockets ?? 1,
       tunnelServer: this.opt.tunnelServer,
     });
 
