@@ -141,7 +141,6 @@ export class TunnelCluster extends EventEmitter {
         log('connected locally');
         // The timeout guards the connect only; an established connection may
         // stay quiet for as long as the tunnel or its response needs.
-        local.setTimeout(0);
         remote.resume();
 
         let stream: NodeJS.ReadableStream = remote;
