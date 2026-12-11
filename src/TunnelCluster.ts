@@ -139,9 +139,6 @@ export class TunnelCluster extends EventEmitter {
 
       local.once('connect', () => {
         log('connected locally');
-        // The timeout guards the connect only; an established connection may
-        // stay quiet for as long as the tunnel or its response needs.
-        local.setTimeout(0);
         remote.resume();
 
         let stream: NodeJS.ReadableStream = remote;
@@ -170,9 +167,6 @@ export class TunnelCluster extends EventEmitter {
     });
 
     remote.once('connect', () => {
-      // The timeout guards the connect only; an idle tunnel connection waits
-      // for requests for as long as it is open.
-      remote.setTimeout(0);
       // Send client ID as the first message for shared tunnel server mode
       if (opt.sharedTunnel && opt.name) {
         log('sending client ID for shared tunnel: %s', opt.name);
