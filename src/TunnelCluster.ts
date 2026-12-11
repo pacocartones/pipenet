@@ -179,7 +179,6 @@ export class TunnelCluster extends EventEmitter {
       connLocal();
       // The timeout guards the connect only; an idle tunnel connection waits
       // for requests for as long as it is open.
-      remote.setTimeout(0);
     });
   }
 }
